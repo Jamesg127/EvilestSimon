@@ -20,7 +20,7 @@ app = Flask(__name__)
 CORS(app,
      supports_credentials=True,
      allow_headers=["Content-Type", "Authorization"],
-     origins=["http://127.0.0.1:5000", "http://192.168.110.157:5500, http://192.168.111.253, http://localhost:5000, http://127.0.0.1:5500"])
+     origins=["http://127.0.0.1:5000", "http://192.168.110.157:5500, http://192.168.111.253, http://localhost:5000, http://127.0.0.1:5500, http://192.168.110.247:5500, http://192.168.110.247"])
      
 
 
@@ -52,56 +52,57 @@ def leaderboard(top):
     #     return {"error": "Could not load data"}, 500
 
 id = 0
-@app.route("/api/addtoruninfo", methods=["POST", "GET"])
+@app.route("/api/addtoruninfo", methods=["POST"])
 def addToRunInfo():
     # try:
     with psycopg.connect(conn_str) as conn:
         with conn.cursor() as cur:
             global id
-            # data = request.get_json()
+
+            data = request.get_json()
+
             id = cur.execute("SELECT id FROM runInfo ORDER BY id DESC LIMIT 1;").fetchone()
             if (id == None):
                 id = 0
             else:
                 id = int(id[0])+1
-            name = "testname3"
-            score = 1
-            timeTaken = 1500000.05
-            # return({"t":cur.execute("SELECT * FROM player WHERE playerName = %s;", (name, )).fetchall() == []})
+            name = data["name"]
+            score = data["score"]
+            timeTaken = data["time"]
+            run_colors = data["sequence"]
+
+            addToColors(id, run_colors)
+
             if (cur.execute("SELECT * FROM player WHERE playerName = %s;", (name, )).fetchall() == []):
                 cur.execute("INSERT INTO player (playerName) VALUES (%s);", (name, ))
             
-            cur.execute("INSERT INTO runInfo (id, playerName, score, timeTaken) VALUES (%s, %s, %s, %s);", (id, name, score, timeTaken))
+            cur.execute("INSERT INTO runInfo (id, playerName, score, timeTaken) VALUES (%s, %s, %s, %s);", (id, name, score, timeTaken, ))
 
-            return (cur.execute("SELECT * FROM runInfo;").fetchall())
+            return "Recieved"
 
 
     # except Exception:
     #     return {"error": "Could not load data"}, 500
 
-@app.route("/api/colors", methods=["POST", "GET"])
-def addToColors():
+# @app.route("/api/colors", methods=["POST", "GET"])
+def addToColors(run_id, run_colors):
     # try:
     with psycopg.connect(conn_str) as conn:
         with conn.cursor() as cur:
-
-            runID = id
-            round = cur.execute(f"SELECT round FROM colors WHERE runID = {runID} ORDER BY round DESC LIMIT 1;").fetchone()
-            if (round == None):
-                round = 1
-            else:
-                round = int(round[0])+1
-            color = 'red'
-            timeTaken = .10
-            cur.execute("INSERT INTO colors (runId, round, color, timeTaken) VALUES (%s, %s, %s, %s);", (runID, round, color, timeTaken, ))
-
-            return (cur.execute("SELECT * FROM colors").fetchall())
+            round = 0
+            for c in run_colors:
+                round += 1
+                cur.execute("INSERT INTO colors (runId, round, color) VALUES (%s, %s, %s);", (run_id, round, c))
 
 
     # except Exception:
     #     return {"error": "Could not load data"}, 500
 
+
+
 #Remove later
+#Like acuatlly remove it when testing is done
+#Or at least make it admin only (NO DON'T DO THIS IT NEEDS A LOGIN) 
 @app.route("/api/clear", methods=["POST", "GET"])
 def clearTables():
     # try:
