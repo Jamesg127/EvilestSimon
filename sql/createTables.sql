@@ -17,5 +17,4 @@ CREATE TABLE colors (
      round INTEGER NOT NULL CHECK (round >= 1),
      color varchar(255) NOT NULL CHECK (color IN('red','green','yellow','blue','fail')),
      timeTaken DECIMAL(10,2) NOT NULL CHECK (timeTaken >= 0), 
-     PRIMARY KEY (runId, round)
-);
+ );
