@@ -124,7 +124,7 @@ def add_cors_headers(resp):
     resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
     return resp
 
-@app.route('/')
+@app.route('/leaderboard')
 def home():
     # Render and return the HTML file from the templates folder
     return render_template('index.html')
