@@ -1,59 +1,150 @@
+/* === Base & Layout === */
 body {
     display: flex;
     justify-content: center;
-    background-image: url(https://cdn.dribbble.com/userupload/21754386/file/original-b01dac9e844ff6ead83d7bd57afc6d87.gif); 
+    background-color: lightblue;
+    background-image: url(https://cdn.dribbble.com/userupload/21754386/file/original-b01dac9e844ff6ead83d7bd57afc6d87.gif);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
 
-a {
+h1 {
+    color: white;
+    text-align: center;
+}
+
+p {
+    font-family: verdana;
+    font-size: 20px;
+}
+
+/* === Controls & Form === */
+a,
+button {
     text-decoration: none;
     color: black;
-    background-color: rgba(147, 150, 250);
+    background-color: rgb(147, 150, 250);
     width: 160px;
     height: 25px;
     text-align: center;
     border-radius: 10px;
     position: absolute;
-    margin: 10px;
-    right: 0;
-}
-table {
-    margin-top: 35px;
-    width: 90%;
-    text-align: left;
-    border-collapse: separate;
-    border-spacing: 0 8px; /* Adds vertical space between rows */
-    width: 100%;
+    margin-right: 10px;
 }
 
-td, th {
+a {
+    right: 0;
+}
+
+#nameForm {
+    display: flex;
+    gap: 8px;
+}
+
+#playerName {
+    padding: 8px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+}
+
+#submitScore,
+#start {
+    padding: 8px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #333;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* === Table === */
+table {
+    margin-top: 35px;
+    width: 100%;
+    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Vertical space between rows */
+}
+
+td,
+th {
     background-color: rgba(147, 150, 250, 0.75);
     padding: 8px;
 }
 
-/* Round the left corners of the first cell in each row */
-td:first-child, th:first-child {
-  border-top-left-radius: 10px;
-  border-bottom-left-radius: 10px;
+/* Round outer left and right corners per row */
+td:first-child,
+th:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
 }
 
-/* Round the right corners of the last cell in each row */
-td:last-child, th:last-child {
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 10px;
+td:last-child,
+th:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
 }
 
 tr:hover {
     filter: brightness(85%);
 }
 
-/*
-#row1 td  {background-color: gold;}
-#row2 td  {background-color: silver;}
-#row3 td {background-color: #CD7F32;}
+/* Optional rank colors
+#row1 td { background-color: gold; }
+#row2 td { background-color: silver; }
+#row3 td { background-color: #CD7F32; }
 */
 
+/* === Game & Pads === */
+#game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
 
+#status {
+    font-size: 1.2rem;
+    min-height: 1.5em;
+}
+
+#pads {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Default pad colors */
+#pad-green,
+#pad-red,
+#pad-yellow,
+#pad-blue {
+    border: none;
+    padding: 50px 50px;
+}
+
+#pad-green  { background-color: green; }
+#pad-red    { background-color: red; }
+#pad-yellow { background-color: yellow; }
+#pad-blue   { background-color: blue; }
+
+/* Hidden state during playback */
+.pad.hidden {
+    background-color: white !important;
+}
+
+/* Active / pressed state */
+#pad-green.active  { background-color: green !important; }
+#pad-red.active    { background-color: red !important; }
+#pad-yellow.active { background-color: yellow !important; }
+#pad-blue.active   { background-color: blue !important; }
+
+.pad.active {
+    transform: scale(0.9);
+    outline: 4px solid white;
+}
