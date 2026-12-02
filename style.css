@@ -1,0 +1,59 @@
+body {
+    display: flex;
+    justify-content: center;
+    background-image: url(https://cdn.dribbble.com/userupload/21754386/file/original-b01dac9e844ff6ead83d7bd57afc6d87.gif); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+    background-color: rgba(147, 150, 250);
+    width: 160px;
+    height: 25px;
+    text-align: center;
+    border-radius: 10px;
+    position: absolute;
+    margin: 10px;
+    right: 0;
+}
+table {
+    margin-top: 35px;
+    width: 90%;
+    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Adds vertical space between rows */
+    width: 100%;
+}
+
+td, th {
+    background-color: rgba(147, 150, 250, 0.75);
+    padding: 8px;
+}
+
+/* Round the left corners of the first cell in each row */
+td:first-child, th:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+/* Round the right corners of the last cell in each row */
+td:last-child, th:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+tr:hover {
+    filter: brightness(85%);
+}
+
+/*
+#row1 td  {background-color: gold;}
+#row2 td  {background-color: silver;}
+#row3 td {background-color: #CD7F32;}
+*/
+
+
