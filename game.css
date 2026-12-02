@@ -74,3 +74,16 @@ p {
     color: #fff;
     cursor: pointer;
 }
+
+a, button {
+    text-decoration: none;
+    color: black;
+    background-color: rgba(147, 150, 250);
+    width: 160px;
+    height: 25px;
+    text-align: center;
+    border-radius: 10px;
+    position: absolute;
+    margin-right: 10px;
+}
+a {right: 0;}
