@@ -1,0 +1,76 @@
+body {
+  background-color: lightblue;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+  font-size: 20px;
+}
+
+/* ---- PADS: colored by default ---- */
+#pad-green  { background-color: green;  border: none; padding: 50px 50px; }
+#pad-red    { background-color: red;    border: none; padding: 50px 50px; }
+#pad-yellow { background-color: yellow; border: none; padding: 50px 50px; }
+#pad-blue   { background-color: blue;   border: none; padding: 50px 50px; }
+
+/* ---- HIDDEN: white, used during playback ---- */
+.pad.hidden { background-color: white !important; }
+
+/* ---- ACTIVE: reveal color + visual pop ---- */
+#pad-green.active  { background-color: green  !important; }
+#pad-red.active    { background-color: red    !important; }
+#pad-yellow.active { background-color: yellow !important; }
+#pad-blue.active   { background-color: blue   !important; }
+
+.pad.active {
+    transform: scale(0.9);
+    outline: 4px solid white;
+}
+
+/* ---- LAYOUT ---- */
+#pads {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 12px;
+    justify-content: center;
+}
+
+#game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#status {
+    font-size: 1.2rem;
+    min-height: 1.5em;
+}
+
+#nameForm {
+    display: flex;
+    gap: 8px;
+}
+
+#playerName {
+    padding: 8px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+}
+
+#submitScore,
+#start {
+    padding: 8px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #333;
+    color: #fff;
+    cursor: pointer;
+}

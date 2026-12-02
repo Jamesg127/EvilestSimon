@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME</title>
+    <link rel="stylesheet" href="Game.css">
+</head>
+<body>
+    <div id="widget">
+        <a href="/leaderboard">LEADERBOARD</a>
+    </div
+    <div id="game">
+        <div id="status">Watch Buddy</div>
+
+        <div id="pads">
+            <button class="pad" id="pad-green"  data-color="green"></button>
+            <button class="pad" id="pad-red"    data-color="red"></button>
+            <button class="pad" id="pad-yellow" data-color="yellow"></button>
+            <button class="pad" id="pad-blue"   data-color="blue"></button>
+        </div>
+
+        <button id="start">START</button>
+
+        <div id="nameForm" style="display: none;">
+            <input id="playerName" type="text" placeholder="Enter your name" maxlength="20">
+            <button id="submitScore">Submit Score</button>
+        </div>
+    </div>
+
+    <script src="Game.js" defer></script>
+</body>
+</html>
