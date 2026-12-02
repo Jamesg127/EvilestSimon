@@ -128,7 +128,7 @@ def add_cors_headers(resp):
 def home():
     # Render and return the HTML file from the templates folder
     return render_template('index.html')
-@app.route("/view2", methods=["GET", "POST"])
+@app.route("/game", methods=["GET", "POST"])
 def game():
     return render_template("game.html")     
 
