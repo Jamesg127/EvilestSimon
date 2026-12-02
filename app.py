@@ -26,6 +26,7 @@ CORS(app,
 
 logging.info("Server start")
 
+#Returns the the requested amount for the leaderboard
 @app.route("/api/leaderboard/top=<int:top>")
 def leaderboard(top):
     # try:
@@ -52,6 +53,7 @@ def leaderboard(top):
     #     return {"error": "Could not load data"}, 500
 
 id = 0
+#Adds information sent from game into the server
 @app.route("/api/addtoruninfo", methods=["POST"])
 def addToRunInfo():
     # try:
@@ -85,6 +87,7 @@ def addToRunInfo():
     #     return {"error": "Could not load data"}, 500
 
 # @app.route("/api/colors", methods=["POST", "GET"])
+#Adds each color in a run to the database
 def addToColors(run_id, run_colors):
     # try:
     with psycopg.connect(conn_str) as conn:
