@@ -123,8 +123,14 @@ def add_cors_headers(resp):
     resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
     return resp
-        
-          
+
+@app.route('/')
+def home():
+    # Render and return the HTML file from the templates folder
+    return render_template('index.html')
+@app.route("/view2", methods=["GET", "POST"])
+def game():
+    return render_template("game.html")     
 
 if __name__ == "__main__":
     app.run(debug=True, host='0.0.0.0', port=5000)
