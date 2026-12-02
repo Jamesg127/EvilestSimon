@@ -29,38 +29,31 @@ logging.info("Server start")
 #Returns the the requested amount for the leaderboard
 @app.route("/api/leaderboard/top=<int:top>")
 def leaderboard(top):
-    try:
-        with psycopg.connect(conn_str) as conn:
-            with conn.cursor() as cur:
-                cur.execute(f"SELECT playerName, score, timeTaken FROM runInfo ORDER BY score DESC, timeTaken, playerName")
+    with psycopg.connect(conn_str) as conn:
+        with conn.cursor() as cur:
+            cur.execute(f"SELECT playerName, score, timeTaken FROM runInfo WHERE score > 0 ORDER BY score DESC, timeTaken, playerName ")
 
-                data = cur.fetchall()
-                
-                leaderboard = {0:{
-                                "Name":"",
-                                "Score":0,
-                                "Time":0.00}}
-                try:
-                    for i in range(0,top):
-                        leaderboard.update({i:{"Name":data[i][0]}})
-                        leaderboard[i]["Score"] = data[i][1]
-                        leaderboard[i]["Time"] = data[i][2]
-                except Exception:
-                    pass
+            data = cur.fetchall()
+            
+            leaderboard = {0:{
+                            "Name":"",
+                            "Score":0,
+                            "Time":0.00}}
+            try:
+                for i in range(0,top):
+                    leaderboard.update({i:{"Name":data[i][0]}})
+                    leaderboard[i]["Score"] = data[i][1]
+                    leaderboard[i]["Time"] = data[i][2]
+            except Exception:
+                pass
 
-                return(leaderboard)
-    except Exception:
-            return {"error": "Could not load data"}, 500
+            return(leaderboard)
 
-id = 0
 #Adds information sent from game into the server
 @app.route("/api/addtoruninfo", methods=["POST"])
 def addToRunInfo():
-    # try:
     with psycopg.connect(conn_str) as conn:
         with conn.cursor() as cur:
-            global id
-
             data = request.get_json()
 
             id = cur.execute("SELECT id FROM runInfo ORDER BY id DESC LIMIT 1;").fetchone()
@@ -82,14 +75,9 @@ def addToRunInfo():
 
             return "Recieved"
 
-
-    # except Exception:
-    #     return {"error": "Could not load data"}, 500
-
 # @app.route("/api/colors", methods=["POST", "GET"])
 #Adds each color in a run to the database
 def addToColors(run_id, run_colors):
-    # try:
     with psycopg.connect(conn_str) as conn:
         with conn.cursor() as cur:
             round = 0
@@ -97,9 +85,6 @@ def addToColors(run_id, run_colors):
                 round += 1
                 cur.execute("INSERT INTO colors (runId, round, color) VALUES (%s, %s, %s);", (run_id, round, c))
 
-
-    # except Exception:
-    #     return {"error": "Could not load data"}, 500
 
 
 
@@ -126,7 +111,6 @@ def add_cors_headers(resp):
 
 @app.route('/leaderboard')
 def home():
-    # Render and return the HTML file from the templates folder
     return render_template('index.html')
 @app.route("/game", methods=["GET", "POST"])
 def game():
