@@ -55,6 +55,7 @@ p {
 #nameForm {
     display: flex;
     gap: 8px;
+    margin: 0 auto
 }
 
 #playerName {
@@ -63,7 +64,16 @@ p {
     border: 2px solid #ccc;
     border-radius: 8px;
 }
+#startContainer {
+    aline-content: center;
+}
 
+#playerName {
+    display: block;
+    margin: 0 auto;
+    padding: 10px;
+    margin-top: 10px;
+}
 #submitScore,
 #start {
     padding: 8px 20px;
@@ -73,9 +83,12 @@ p {
     background: #333;
     color: #fff;
     cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    margin-top: 10px;
 }
 
-a, button {
+a {
     text-decoration: none;
     color: black;
     background-color: rgba(147, 150, 250);
@@ -87,3 +100,4 @@ a, button {
     margin-right: 10px;
 }
 a {right: 0;}
+

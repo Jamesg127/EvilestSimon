@@ -167,7 +167,7 @@ function submitScore() {
 
 function saveScore(payload) {
   console.log(payload);
-  fetch('http://192.168.110.145:5000/api/addtoruninfo', {
+  fetch('http://10.0.30.11:5000/api/addtoruninfo', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
