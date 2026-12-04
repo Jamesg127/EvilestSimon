@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GAME</title>
-    <link rel="stylesheet" href="static/game.css">
+    <link rel="stylesheet" href="/static/game.css">
 </head>
 <body>
     <div id="widget">
@@ -20,7 +20,9 @@
             <button class="pad" id="pad-blue"   data-color="blue"></button>
         </div>
 
-        <button id="start">START</button>
+	<div id="startContainer">
+	    <button id="start">START</button>
+	</div>
 
         <div id="nameForm" style="display: none;">
             <input id="playerName" type="text" placeholder="Enter your name" maxlength="20">
@@ -28,6 +30,6 @@
         </div>
     </div>
 
-    <script src="static/game.js" defer></script>
+    <script src="/static/game.js" defer></script>
 </body>
 </html>

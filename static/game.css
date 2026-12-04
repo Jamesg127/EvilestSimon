@@ -55,6 +55,7 @@ p {
 #nameForm {
     display: flex;
     gap: 8px;
+    margin: 0 auto
 }
 
 #playerName {
@@ -63,7 +64,16 @@ p {
     border: 2px solid #ccc;
     border-radius: 8px;
 }
+#startContainer {
+    aline-content: center;
+}
 
+#playerName {
+    display: block;
+    margin: 0 auto;
+    padding: 10px;
+    margin-top: 10px;
+}
 #submitScore,
 #start {
     padding: 8px 20px;
@@ -101,3 +111,4 @@ a {
     margin-right: 10px;
 }
 a {right: 0;}
+

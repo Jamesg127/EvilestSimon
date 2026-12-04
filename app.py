@@ -13,14 +13,14 @@ import logging
 from flask_cors import CORS
 
 load_dotenv()
-conn_str = os.environ["DATABASE_URL"]
+conn_str = "Add conn_str here"
 
 app = Flask(__name__)
 
 CORS(app,
      supports_credentials=True,
      allow_headers=["Content-Type", "Authorization"],
-     origins=["http://127.0.0.1:5000", "http://192.168.110.157:5500, http://192.168.111.253, http://localhost:5000, http://127.0.0.1:5500, http://192.168.110.247:5500, http://192.168.110.247"])
+     origins=["http://10.0.30.11:5000", "http://127.0.0.1:5000", "http://192.168.110.157:5500, http://192.168.111.253, http://localhost:5000, http://127.0.0.1:5500, http://192.168.110.247:5500, http://192.168.110.247"])
      
 
 

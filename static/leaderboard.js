@@ -2,7 +2,7 @@
 async function updateLeaderboardLong(length) {
     let data = {};
     try {
-        const response = await fetch(`http://192.168.110.145:5000/api/leaderboard/top=${length||10}`, { cache: "no-store"});
+        const response = await fetch(`http://10.0.30.11:5000/api/leaderboard/top=${length||10}`, { cache: "no-store"});
         data = await response.json();
         console.log(data);
     } catch(error) {

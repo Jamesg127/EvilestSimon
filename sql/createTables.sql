@@ -5,7 +5,7 @@ CREATE TABLE player (
 CREATE TABLE runInfo (
      id INTEGER PRIMARY KEY,
      playerName varchar(255) REFERENCES player(playerName),
-     score INTEGER CHECK,
+     score INTEGER,
      timeTaken DECIMAL(10, 2) CHECK (timeTaken >= 0)
 );
 
@@ -15,5 +15,5 @@ ADD COLUMN bestRunId INTEGER REFERENCES runInfo(id);
 CREATE TABLE colors (
      runId INTEGER REFERENCES runInfo(id) ON DELETE CASCADE,
      round INTEGER NOT NULL CHECK (round >= 1),
-     color varchar(255) NOT NULL CHECK (color IN('r','g','y','b','f')),
+     color varchar(255) NOT NULL CHECK (color IN('r','g','y','b','f'))
  );
