@@ -16,6 +16,14 @@ let flashTimers = [];
 let gameStartTime = null;
 let gameEndTime = null;
 
+function changeColors() {
+  const colors = ['#e63946', '#2a9d8f', '#e9c46a', '#f4a261', '#457b9d'];
+  document.getElementById('pad-tl').style.setProperty('--btn-bg', colors[0]);
+  document.getElementById('pad-tr').style.setProperty('--btn-bg', colors[1]);
+  document.getElementById('pad-bl').style.setProperty('--btn-bg', colors[2]);
+  document.getElementById('pad-br').style.setProperty('--btn-bg', colors[3]);
+}
+
 // ---- TIMER CLEANUP ----
 function clearTimers() {
   clearInterval(playbackTimer);
@@ -46,20 +54,20 @@ function setAllHidden(hidden) {
 
 // ---- HELPERS ----
 function randomColor() {
-  const colors = ['green', 'red', 'yellow', 'blue'];
+  const places = ['tl', 'tr', 'bl', 'br'];
   const pick = Math.floor(Math.random() * 4);
-  return colors[pick];
+  return places[pick];
 }
 
-function flashPad(color) {
-  const pad = document.getElementById('pad-' + color);
+function flashPad(place) {
+  const pad = document.getElementById('pad-' + place);
   pad.classList.add('active');
   const t = setTimeout(function () {
     pad.classList.remove('active');
   }, 400);
   flashTimers.push(t);
 }
-
+  
 // ---- START / ROUNDS ----
 startBtn.addEventListener('click', startGame);
 
@@ -157,7 +165,7 @@ function submitScore() {
     'name': name,
     'score': sequence.length - 1,
     'time': durationSeconds,
-    'sequence': letters
+    'sequence': sequence,
   };
 
   saveScore(payload);

@@ -1,5 +1,5 @@
 body {
-  background-color: lightblue;
+  background-color: darkgray;
 }
 
 h1 {
@@ -13,20 +13,21 @@ p {
 }
 
 /* ---- PADS: colored by default ---- */
-#pad-green  { background-color: green;  border: none; padding: 50px 50px; }
-#pad-red    { background-color: red;    border: none; padding: 50px 50px; }
-#pad-yellow { background-color: yellow; border: none; padding: 50px 50px; }
-#pad-blue   { background-color: blue;   border: none; padding: 50px 50px; }
+#pad-tl  { background-color: var(--btn-bg, green);  border: none; padding: 50px 50px;  border-top-left-radius: 100%;}
+#pad-tr  { background-color: var(--btn-bg, red);  border: none; padding: 50px 50px;  border-top-right-radius: 100%;}
+#pad-bl  { background-color: var(--btn-bg, yellow); border: none; padding: 50px 50px;  border-bottom-left-radius: 100%;}
+#pad-br  { background-color: var(--btn-bg, blue);   border: none; padding: 50px 50px;  border-bottom-right-radius: 100%;}
 
 /* ---- HIDDEN: white, used during playback ---- */
-.pad.hidden { background-color: white !important; }
+.pad.hidden { filter: brightness(50%);}
 
 /* ---- ACTIVE: reveal color + visual pop ---- */
-#pad-green.active  { background-color: green  !important; }
-#pad-red.active    { background-color: red    !important; }
-#pad-yellow.active { background-color: yellow !important; }
-#pad-blue.active   { background-color: blue   !important; }
+#pad-tl.active, #pad-tr.active, #pad-bl.active, #pad-br.active  { 
+    filter: brightness(100%) 
+    !important; 
+}
 
+  
 .pad.active {
     transform: scale(0.9);
     outline: 4px solid white;
@@ -36,7 +37,7 @@ p {
 #pads {
     display: grid;
     grid-template-columns: repeat(2, auto);
-    gap: 12px;
+    gap: 8px;
     justify-content: center;
 }
 
@@ -52,10 +53,15 @@ p {
     min-height: 1.5em;
 }
 
+
+#nameForm, #start, #playerName, #submitScore{
+    margin: 20px auto;
+    display: block;
+}
+
 #nameForm {
-    display: flex;
-    gap: 8px;
-    margin: 0 auto
+    display: grid;
+
 }
 
 #playerName {
@@ -63,17 +69,15 @@ p {
     font-size: 1rem;
     border: 2px solid #ccc;
     border-radius: 8px;
-}
-#startContainer {
-    aline-content: center;
-}
-
-#playerName {
     display: block;
     margin: 0 auto;
     padding: 10px;
     margin-top: 10px;
 }
+#startContainer {
+    aline-content: center;
+}
+
 #submitScore,
 #start {
     padding: 8px 20px;
@@ -83,7 +87,7 @@ p {
     background: #333;
     color: #fff;
     cursor: pointer;
-    align-self: center;
+    
 }
 
 a {
@@ -96,19 +100,6 @@ a {
     border-radius: 10px;
     position: absolute;
     margin-right: 10px;
-    
+    right: 0;
 }
-a {right: 0;}
-a {
-    text-decoration: none;
-    color: black;
-    background-color: rgba(147, 150, 250);
-    width: 160px;
-    height: 25px;
-    text-align: center;
-    border-radius: 10px;
-    position: absolute;
-    margin-right: 10px;
-}
-a {right: 0;}
 
