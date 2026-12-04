@@ -13,7 +13,7 @@ import logging
 from flask_cors import CORS
 
 load_dotenv()
-conn_str = "postgresql://evilsimonadmin:EvilSonion@10.0.30.11:5432/evilsimon"
+conn_str = "Add conn_str here"
 
 app = Flask(__name__)
 
