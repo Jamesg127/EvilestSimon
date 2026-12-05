@@ -5,7 +5,7 @@ const startBtn = document.getElementById('start');
 const nameForm = document.getElementById('nameForm');
 const playerNameInput = document.getElementById('playerName');
 const submitScoreBtn = document.getElementById('submitScore');
-
+let username;
 // ---- STATE ----
 let state = 'idle';
 let sequence = [];
@@ -69,17 +69,22 @@ function flashPad(place) {
 }
   
 // ---- START / ROUNDS ----
-startBtn.addEventListener('click', startGame);
-
 function startGame() {
-  clearTimers();
-  resetPadClasses();
-  sequence = [];
-  playerIndex = 0;
-  gameStartTime = Date.now();
-  gameEndTime = null;
-  nameForm.style.display = 'none';
-  nextRound();
+  username = playerNameInput.value.trim();
+  if (username === '') {
+    alert('Please enter a name');
+    return;
+  } else {
+    game.style.display = 'block';
+    nameForm.style.display = 'none';
+    clearTimers();
+    resetPadClasses();
+    sequence = [];
+    playerIndex = 0;
+    gameStartTime = Date.now();
+    gameEndTime = null;
+    nextRound();
+  }
 }
 
 function nextRound() {
@@ -140,37 +145,28 @@ function gameOver() {
   resetPadClasses();
   gameEndTime = Date.now();
   state = 'idle';
-  statusEl.textContent = 'Wrong! You reached round ' + (sequence.length - 1);
+  statusEl.textContent = `Score: ${sequence.length - 1}, Time: ${convertTime(Math.round((gameEndTime - gameStartTime) / 1000))}`;
+  game.style.display = 'none';
+  submitScore();
+
+
   nameForm.style.display = 'block';
   playerNameInput.value = '';
   playerNameInput.focus();
 }
 
 function submitScore() {
-  const name = playerNameInput.value.trim();
-  if (name === '') {
-    alert('Please enter a name');
-    return;
-  }
-
   const durationMs = gameEndTime - gameStartTime;
   const durationSeconds = Math.round(durationMs / 1000);
 
-  const colorLetters = { green: 'g', red: 'r', yellow: 'y', blue: 'b' };
-  const letters = sequence.map(function (color) {
-    return colorLetters[color];
-  });
-
   const payload = {
-    'name': name,
+    'name': username,
     'score': sequence.length - 1,
     'time': durationSeconds,
     'sequence': sequence,
   };
 
   saveScore(payload);
-  nameForm.style.display = 'none';
-  statusEl.textContent = 'Score submitted!';
 }
 
 function saveScore(payload) {
@@ -195,9 +191,13 @@ function saveScore(payload) {
     nameForm.style.display = 'block';
   });
 }
+function convertTime(sec) {
+    let min = Math.floor(sec/60);
+    sec = sec % 60
+    return min + "m " + sec + "s";
+}
 
-submitScoreBtn.addEventListener('click', submitScore);
 
 playerNameInput.addEventListener('keydown', function (e) {
-  if (e.key === 'Enter') submitScore();
+  if (e.key === 'Enter') startGame();
 });
