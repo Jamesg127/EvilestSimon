@@ -13,7 +13,7 @@ import logging
 from flask_cors import CORS
 
 load_dotenv()
-conn_str = "postgresql://evilsimonadmin:EvilSonion@localhost:5432/evilsimon"
+conn_str = "<Add API key to connect to Postgres server here>"
 
 app = Flask(__name__)
 
