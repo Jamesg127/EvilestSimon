@@ -1,3 +1,8 @@
+DROP TABLE IF EXISTS player CASCADE;
+DROP TABLE IF EXISTS runInfo CASCADE;
+DROP TABLE IF EXISTS colors CASCADE;
+
+
 CREATE TABLE player (
      playerName varchar(255) NOT NULL PRIMARY KEY
 );
@@ -13,7 +18,8 @@ ALTER TABLE player
 ADD COLUMN bestRunId INTEGER REFERENCES runInfo(id); 
 
 CREATE TABLE colors (
-     runId INTEGER REFERENCES runInfo(id) ON DELETE CASCADE,
+     runId INTEGER,
      round INTEGER NOT NULL CHECK (round >= 1),
-     color varchar(255) NOT NULL CHECK (color IN('r','g','y','b','f'))
+     color varchar(255) NOT NULL CHECK (color IN('tr','br','tl','bl','f'))
+    -- FOREIGN KEY (runId) REFERENCES runInfo(id)
  );

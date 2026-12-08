@@ -13,7 +13,7 @@ import logging
 from flask_cors import CORS
 
 load_dotenv()
-conn_str = "Add conn_str here"
+conn_str = "postgresql://evilsimonadmin:EvilSonion@localhost:5432/evilsimon"
 
 app = Flask(__name__)
 
@@ -66,13 +66,14 @@ def addToRunInfo():
             timeTaken = data["time"]
             run_colors = data["sequence"]
 
-            addToColors(id, run_colors)
+#            addToColors(id, run_colors)
 
             if (cur.execute("SELECT * FROM player WHERE playerName = %s;", (name, )).fetchall() == []):
                 cur.execute("INSERT INTO player (playerName) VALUES (%s);", (name, ))
-            
-            cur.execute("INSERT INTO runInfo (id, playerName, score, timeTaken) VALUES (%s, %s, %s, %s);", (id, name, score, timeTaken, ))
+#            cur.execute("INSERT INTO runInfo (id) VALUES (%s);", (id, ))
+            cur.execute("INSERT INTO runInfo (id, playerName, score, timeTaken) VALUES (%s, %s, %s, %s);", (id, name, score, timeTaken,  ))
 
+            print("Recieved")
             return "Recieved"
 
 # @app.route("/api/colors", methods=["POST", "GET"])
@@ -114,7 +115,7 @@ def home():
     return render_template('leaderboard.html')
 @app.route("/game", methods=["GET", "POST"])
 def game():
-    return render_template("game.html")     
+    return render_template("game.html")
 
 if __name__ == "__main__":
     app.run(debug=True, host='0.0.0.0', port=5000)
