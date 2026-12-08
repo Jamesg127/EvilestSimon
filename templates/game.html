@@ -1,35 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <title>Game</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAME</title>
-    <link rel="stylesheet" href="/static/game.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/game.js" defer></script>
 </head>
 <body>
     <div id="widget">
-        <a href="/leaderboard">LEADERBOARD</a>
-    </div
-    <div id="game">
-        <div id="status">Watch Buddy</div>
-
-        <div id="pads">
-            <button class="pad" id="pad-green"  data-color="green"></button>
-            <button class="pad" id="pad-red"    data-color="red"></button>
-            <button class="pad" id="pad-yellow" data-color="yellow"></button>
-            <button class="pad" id="pad-blue"   data-color="blue"></button>
-        </div>
-
-	<div id="startContainer">
-	    <button id="start">START</button>
-	</div>
-
-        <div id="nameForm" style="display: none;">
-            <input id="playerName" type="text" placeholder="Enter your name" maxlength="20">
-            <button id="submitScore">Submit Score</button>
-        </div>
+        <a href="/templates/leaderboard.html" class="controlButton">View Leaderboard</a>
     </div>
 
-    <script src="/static/game.js" defer></script>
+    <div id="game" style="display: none;">
+        <div id="pads">
+            <button class="pad" id="pad-tl" data-color="tl"></button>
+            <button class="pad" id="pad-tr" data-color="tr"></button>
+            <button class="pad" id="pad-bl" data-color="bl"></button>
+            <button class="pad" id="pad-br" data-color="br"></button>
+        </div>
+    </div>
+    <div id="controls">
+        <div id="status"></div>
+        <div id="nameForm">
+            <input id="playerName" type="text" placeholder="Enter your name" maxlength="20">
+            <button id="start" class="controlButton" onclick="startGame()">Start Game</button>
+        </div>
+    </div>
 </body>
 </html>
