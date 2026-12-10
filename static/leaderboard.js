@@ -52,3 +52,4 @@ function emojiGen(rank) {
   return medals[rank] ?? rank+1;
 }
 LeaderboardLong(10);
+setInterval(LeaderboardLong, 30000)
