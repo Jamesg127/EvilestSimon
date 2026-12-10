@@ -51,3 +51,4 @@ function emojiGen(rank) {
     const medals = ['👑', '🥈', '🥉'];
   return medals[rank] ?? rank+1;
 }
+LeaderboardLong(10);
